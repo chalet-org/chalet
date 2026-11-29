@@ -10,6 +10,7 @@
 #if defined(CHALET_MSVC) || defined(CHALET_CLANG)
 #else
 	#pragma GCC diagnostic push
+	#pragma GCC diagnostic ignored "-Wpragmas"
 	#pragma GCC diagnostic ignored "-Wc2y-extensions"
 #endif
 
