@@ -7,7 +7,7 @@
 
 #include "State/TestState.hpp"
 
-#if defined(CHALET_MSVC)
+#if defined(CHALET_MSVC) || defined(CHALET_CLANG)
 #else
 	#pragma GCC diagnostic push
 	#pragma GCC diagnostic ignored "-Wc2y-extensions"
