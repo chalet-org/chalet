@@ -13,6 +13,7 @@
 #else
 	#pragma GCC diagnostic push
 	#pragma GCC diagnostic ignored "-Wtype-limits"
+	#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
 
 namespace chalet
