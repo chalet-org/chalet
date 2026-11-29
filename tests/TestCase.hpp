@@ -7,4 +7,10 @@
 
 #include "State/TestState.hpp"
 
+#if defined(CHALET_MSVC)
+#else
+	#pragma GCC diagnostic push
+	#pragma GCC diagnostic ignored "-Wc2y-extensions"
+#endif
+
 #endif // TESTS_TEST_CASE_HPP
