@@ -25,8 +25,7 @@ namespace chalet
 /*****************************************************************************/
 PlatformDependencyManager::PlatformDependencyManager(const BuildState& inState) :
 	m_state(inState)
-{
-}
+{}
 
 /*****************************************************************************/
 void PlatformDependencyManager::addRequiredDependency(const std::string& inKind, std::string&& inValue)
@@ -71,6 +70,12 @@ void PlatformDependencyManager::addRequiredDependency(const std::string& inKind,
 /*****************************************************************************/
 bool PlatformDependencyManager::initialize()
 {
+	if (m_state.environment->isEmscripten())
+	{
+		m_system = SupportedSystem::Emscripten;
+		return true;
+	}
+
 #if defined(CHALET_WIN32)
 	if (m_state.environment->isMingw())
 	{
@@ -147,9 +152,11 @@ bool PlatformDependencyManager::initialize()
 }
 
 /*****************************************************************************/
+// TODO: Add emscripten support to better validate emscripten libraries
+//
 bool PlatformDependencyManager::validate()
 {
-	if (m_platformRequires.empty())
+	if (m_platformRequires.empty() || m_system == SupportedSystem::Emscripten)
 		return true;
 
 	if (m_systemString.empty() || m_archString.empty() || m_system == SupportedSystem::Unknown)

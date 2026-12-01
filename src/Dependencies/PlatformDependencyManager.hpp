@@ -35,6 +35,7 @@ private:
 		MacOSMacPorts,
 		Windows,
 		WindowsMSYS2,
+		Emscripten,
 	};
 
 	void showInfo(const char* inPackageMgr, const bool inEllipses = true) const;
