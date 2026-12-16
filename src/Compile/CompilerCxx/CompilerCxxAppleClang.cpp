@@ -112,20 +112,17 @@ bool CompilerCxxAppleClang::addOsTargetOptions(StringList& outArgList, const Bui
 		auto kAllowedTargets = getAllowedSDKTargets();
 		if (String::equals(kAllowedTargets, osTargetName))
 		{
-			auto outputTargetName = osTargetName;
-			String::replaceAll(outputTargetName, "simulator", "os");
-			String::replaceAll(outputTargetName, "iphone", "i");
-
 			UNUSED(inVersionMajorMinor);
 			// if (inVersionMajorMinor >= 1400)
 			if (String::startsWith("xr", osTargetName))
 			{
-				outArgList.emplace_back(fmt::format("-mtargetos={}{}", outputTargetName, osTargetVersion));
+				auto suffix = String::endsWith("simulator", osTargetName) ? "-simulator" : "";
+				outArgList.emplace_back(fmt::format("-mtargetos=xros{}{}", osTargetVersion, suffix));
 			}
 			else
 			{
 				// Example: -mmacosx-version-min=13.1
-				outArgList.emplace_back(fmt::format("-m{}-version-min={}", outputTargetName, osTargetVersion));
+				outArgList.emplace_back(fmt::format("-m{}-version-min={}", osTargetName, osTargetVersion));
 			}
 		}
 	}
